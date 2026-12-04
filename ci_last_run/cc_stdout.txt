@@ -1,109 +1,110 @@
-23:58:47 ============================================================
-23:58:47 ▶ Import CC wod-open.com — 02/12/2026 23:58
-23:58:47   DRY_RUN=False  POST_STATUS=draft
-23:58:47 ============================================================
-23:58:47 
+02:55:26 ============================================================
+02:55:26 ▶ Import CC wod-open.com — 04/12/2026 02:55
+02:55:26   DRY_RUN=False  POST_STATUS=draft
+02:55:26 ============================================================
+02:55:26 
 [1] Fetch competitioncorner.net...
-23:58:57   timing=active: 396 nouveaux events (40 pages)
-23:59:00   timing=upcoming: 97 nouveaux events (10 pages)
-23:59:00     493 events récupérés au total
-23:59:00     → 60 après filtre FR/BE/CH (hors privés)
-23:59:00     273 entrées déjà dans cc_import_results.json
-23:59:00     + 1068 titres depuis import_results.json (scoring.fit)
-23:59:00   Scan des slugs WP existants (filet de sécurité anti-doublon)...
-23:59:22   → 1332 slugs WP chargés
-23:59:22 
+02:55:35   timing=active: 394 nouveaux events (40 pages)
+02:55:37   timing=upcoming: 106 nouveaux events (11 pages)
+02:55:37     500 events récupérés au total
+02:55:37     → 61 après filtre FR/BE/CH (hors privés)
+02:55:37     274 entrées déjà dans cc_import_results.json
+02:55:37     + 1068 titres depuis import_results.json (scoring.fit)
+02:55:37   Scan des slugs WP existants (filet de sécurité anti-doublon)...
+02:55:53   → 1332 slugs WP chargés
+02:55:53 
 [3] Import des nouveaux events...
-23:59:22   [NEW] WINTER CONTEST 2026  (cc_id=23057, FR)
-23:59:23     prix=None/0.0 EUR  desc=oui
-23:59:23   [SKIP interne] WINTER CONTEST 2026
-23:59:23   [NEW] Compétition interne 2026  (cc_id=22941, FR)
-23:59:24     prix=0.0/0.0 EUR  desc=oui
-23:59:24   [SKIP interne] Compétition interne 2026
-23:59:24   [NEW] UNICORN THROWDOWN 2027 - INDIV QUALIFIER  (cc_id=22943, FR)
-23:59:24     prix=15.0/None EUR  desc=oui
-23:59:24   [SKIP interne] UNICORN THROWDOWN 2027 - INDIV QUALIFIER
-23:59:24   [SKIP doublon cc_id] Belgium Showdown Buddy, Triplets & Indy 2027
-23:59:24   [SKIP doublon cc_id] Winter XFORCE 2027
-23:59:24   [SKIP doublon cc_id] French Throwdown 2027- Online Qualifiers
-23:59:24   [SKIP doublon cc_id] LS CONTEST
-23:59:24   [SKIP doublon cc_id] TERANGA HYBRID GAMES - 2027
-23:59:24   [SKIP doublon cc_id] Alsace Throwdown QUALIFIERS 2027
-23:59:24   [SKIP doublon cc_id] West Coast Throwdown 2027 Qualifications
-23:59:24   [SKIP doublon cc_id] HEIDEN RANDOM CONTEST 2027
-23:59:24   [SKIP doublon cc_id] BEAST LEAGUE 2027 - Qualification
-23:59:24   [SKIP doublon cc_id] THE BACK FROM HOLIDAYS CONTEST - WINTER EDITION 20
-23:59:24   [NEW] CFSB Games 2027  (cc_id=22538, FR)
-23:59:25     prix=0.0/84.0 EUR  desc=oui
-23:59:25   [SKIP interne] CFSB Games 2027
-23:59:25   [SKIP doublon cc_id] The Affiliates Battle 2027 - QUALIF
-23:59:25   [SKIP doublon cc_id] CFC WINTER 2027
-23:59:25   [NEW] Odyssey Showdown Edition 2  (cc_id=20912, FR)
-23:59:26     prix=0.0/240.0 EUR  desc=oui
-23:59:26   [SKIP interne] Odyssey Showdown Edition 2
-23:59:26   [SKIP doublon cc_id] Morteau Loves Games 2027
-23:59:26   [SKIP doublon cc_id] The Wolves League - Winter Edition
-23:59:26   [SKIP doublon cc_id] THE HYBRID CHAMPIONSHIPS 2027 indoor
-23:59:26   [SKIP doublon titre] Hyrox Challenge Simulation Saint-Dizier
-23:59:26   [SKIP doublon cc_id] Unity Throwdown - Spring 2027
-23:59:26   [SKIP doublon cc_id] Brussels Throwdown 2027
-23:59:26   [SKIP doublon cc_id] VOLCA BATTLE III
-23:59:26   [SKIP doublon cc_id] Aetos Battle 2027
-23:59:26   [SKIP doublon cc_id] Rompsay Summer Games 2027
-23:59:26   [SKIP doublon cc_id] AREA THROWDOWN 2027
-23:59:26   [SKIP doublon titre] LE JOUR DES BRAVES
-23:59:26   [SKIP doublon cc_id] Power Up Contest 2027
-23:59:26   [SKIP doublon cc_id] Double Queens Contest
-23:59:26   [SKIP doublon cc_id] Olten Throwdown 2027
-23:59:26   [NEW] UNICORN THROWDOWN 2027 - FINALE  (cc_id=22945, FR)
-23:59:27     prix=170.0/610.0 EUR  desc=oui
-23:59:27   [SKIP interne] UNICORN THROWDOWN 2027 - FINALE
-23:59:27   [SKIP doublon cc_id] Mediterranean Showdown 2
-23:59:27   [NEW] Unity Hyrox Race 7  (cc_id=23263, FR)
-23:59:28     prix=39.0/79.0 EUR  desc=oui
-23:59:35     ✓ créé wp_id=24624
-23:59:35     → enrichissement (région + image)...
-23:59:36     🗺️  région : nouvelle-aquitaine → 152
-00:00:10     🖼️  image 24626 OK
-00:00:10   [SKIP doublon cc_id] Heart Of Wallonia 2027
-00:00:10   [SKIP doublon cc_id] Fitex Showdown 'Évolution'
-00:00:10   [SKIP doublon cc_id] Minimes Lift Club #3
-00:00:10   [SKIP doublon cc_id] Estuary Contest Winter Edition 2K26 ❄️
-00:00:10   [SKIP doublon cc_id] HYBRID CHALLENGE OF HOPE
-00:00:10   [SKIP doublon cc_id] Battle Of Santa 2026
-00:00:10   [NEW] TERANGA CONTEST 2026  (cc_id=22698, FR)
-00:00:11     prix=None/90.0 EUR  desc=oui
-00:00:11   [SKIP interne] TERANGA CONTEST 2026
-00:00:11   [NEW] Calmeta Winter Games 2026  (cc_id=18720, FR)
-00:00:12     prix=None/135.0 EUR  desc=oui
-00:00:12   [SKIP interne] Calmeta Winter Games 2026
-00:00:12   [SKIP doublon cc_id] XMAS RACE
-00:00:12   [SKIP doublon cc_id] XMAS BATTLE V
-00:00:12   [SKIP doublon cc_id] Tribok Hybrid Xperience
-00:00:12   [SKIP doublon cc_id] CFL Solstices d'Hiver 2026
-00:00:12   [SKIP doublon titre] Unity Hyrox Race 6
-00:00:12   [SKIP doublon cc_id] CHOP OR BE CHOPPED BATTLE V2 2027
-00:00:12   [SKIP doublon cc_id] UBK Night Contest #5
-00:00:12   [NEW] Yggdra Winter 2027  (cc_id=22866, FR)
-00:00:12     prix=None/100.0 EUR  desc=oui
-00:00:12   [SKIP interne] Yggdra Winter 2027
-00:00:12   [SKIP doublon cc_id] MULHOUSE WINTER BATTLE 2027
-00:00:12   [SKIP doublon cc_id] Cannes Showdown - Qualifications Indiv
-00:00:12   [SKIP doublon titre] BLUE MONKEY HYROX RACE
-00:00:12   [SKIP doublon cc_id] Girls Challenge 9
-00:00:12   [SKIP doublon cc_id] Rocket Challenge 3.0 - Indiv Qualifiers
-00:00:12   [NEW] East Fitness Championship 2027 -  TEAM of 3  (cc_id=22924, FR)
-00:00:13     prix=None/260.0 EUR  desc=oui
-00:00:13   [SKIP interne] East Fitness Championship 2027 -  TEAM of 3
-00:00:13   [SKIP doublon cc_id] Sharkids Trowdown
-00:00:13   [SKIP doublon cc_id] Hyrocket RACE 2.0
-00:00:13   [SKIP doublon titre] Cannes Showdown
-00:00:13   [SKIP doublon cc_id] Rocket Challenge 3.0
-00:00:13 
+02:55:53   [NEW] Compétition interne 2026  (cc_id=22941, FR)
+02:55:54     prix=0.0/0.0 EUR  desc=oui
+02:55:54   [SKIP interne] Compétition interne 2026
+02:55:54   [NEW] UNICORN THROWDOWN 2027 - INDIV QUALIFIER  (cc_id=22943, FR)
+02:55:55     prix=15.0/None EUR  desc=oui
+02:55:55   [SKIP interne] UNICORN THROWDOWN 2027 - INDIV QUALIFIER
+02:55:55   [SKIP doublon cc_id] Belgium Showdown Buddy, Triplets & Indy 2027
+02:55:55   [SKIP doublon cc_id] Winter XFORCE 2027
+02:55:55   [SKIP doublon cc_id] French Throwdown 2027- Online Qualifiers
+02:55:55   [SKIP doublon cc_id] LS CONTEST
+02:55:55   [SKIP doublon cc_id] TERANGA HYBRID GAMES - 2027
+02:55:55   [SKIP doublon cc_id] Alsace Throwdown QUALIFIERS 2027
+02:55:55   [SKIP doublon cc_id] West Coast Throwdown 2027 Qualifications
+02:55:55   [SKIP doublon cc_id] HEIDEN RANDOM CONTEST 2027
+02:55:55   [SKIP doublon cc_id] BEAST LEAGUE 2027 - Qualification
+02:55:55   [SKIP doublon cc_id] THE BACK FROM HOLIDAYS CONTEST - WINTER EDITION 20
+02:55:55   [NEW] CFSB Games 2027  (cc_id=22538, FR)
+02:55:55     prix=0.0/84.0 EUR  desc=oui
+02:55:55   [SKIP interne] CFSB Games 2027
+02:55:55   [SKIP doublon cc_id] The Affiliates Battle 2027 - QUALIF
+02:55:55   [SKIP doublon cc_id] CFC WINTER 2027
+02:55:55   [NEW] Odyssey Showdown Edition 2  (cc_id=20912, FR)
+02:55:56     prix=0.0/240.0 EUR  desc=oui
+02:55:56   [SKIP interne] Odyssey Showdown Edition 2
+02:55:56   [SKIP doublon cc_id] Morteau Loves Games 2027
+02:55:56   [SKIP doublon cc_id] The Wolves League - Winter Edition
+02:55:56   [SKIP doublon cc_id] THE HYBRID CHAMPIONSHIPS 2027 indoor
+02:55:56   [SKIP doublon titre] Hyrox Challenge Simulation Saint-Dizier
+02:55:56   [SKIP doublon cc_id] Unity Throwdown - Spring 2027
+02:55:56   [SKIP doublon cc_id] Brussels Throwdown 2027
+02:55:56   [SKIP doublon cc_id] VOLCA BATTLE III
+02:55:56   [SKIP doublon cc_id] Aetos Battle 2027
+02:55:56   [NEW] East Fitness Championship 2027 -  TEAM of 3  (cc_id=22924, FR)
+02:55:57     prix=None/260.0 EUR  desc=oui
+02:55:57   [SKIP interne] East Fitness Championship 2027 -  TEAM of 3
+02:55:57   [SKIP doublon cc_id] Rompsay Summer Games 2027
+02:55:57   [SKIP doublon cc_id] AREA THROWDOWN 2027
+02:55:57   [SKIP doublon titre] LE JOUR DES BRAVES
+02:55:57   [SKIP doublon cc_id] Power Up Contest 2027
+02:55:57   [SKIP doublon cc_id] Double Queens Contest
+02:55:57   [SKIP doublon cc_id] Olten Throwdown 2027
+02:55:57   [NEW] UNICORN THROWDOWN 2027 - FINALE  (cc_id=22945, FR)
+02:55:58     prix=170.0/610.0 EUR  desc=oui
+02:55:58   [SKIP interne] UNICORN THROWDOWN 2027 - FINALE
+02:55:58   [SKIP doublon cc_id] Mediterranean Showdown 2
+02:55:58   [SKIP doublon cc_id] Unity Hyrox Race 7
+02:55:58   [SKIP doublon cc_id] Heart Of Wallonia 2027
+02:55:58   [NEW] Stan Contest 2027 by CrossFit Vinkere  (cc_id=23247, FR)
+02:55:58     prix=None/220.0 EUR  desc=oui
+02:56:06     ✓ créé wp_id=24643
+02:56:06     → enrichissement (région + image)...
+02:56:08     🗺️  région : grand-est → 147
+02:56:37     🖼️  image 24645 OK
+02:56:37   [SKIP doublon cc_id] Fitex Showdown 'Évolution'
+02:56:37   [SKIP doublon cc_id] Minimes Lift Club #3
+02:56:37   [SKIP doublon cc_id] Estuary Contest Winter Edition 2K26 ❄️
+02:56:37   [NEW] WINTER CONTEST 2026  (cc_id=23057, FR)
+02:56:38     prix=None/0.0 EUR  desc=oui
+02:56:38   [SKIP interne] WINTER CONTEST 2026
+02:56:38   [SKIP doublon cc_id] HYBRID CHALLENGE OF HOPE
+02:56:38   [SKIP doublon cc_id] Battle Of Santa 2026
+02:56:38   [NEW] TERANGA CONTEST 2026  (cc_id=22698, FR)
+02:56:38     prix=None/90.0 EUR  desc=oui
+02:56:38   [SKIP interne] TERANGA CONTEST 2026
+02:56:38   [NEW] Calmeta Winter Games 2026  (cc_id=18720, FR)
+02:56:39     prix=None/135.0 EUR  desc=oui
+02:56:39   [SKIP interne] Calmeta Winter Games 2026
+02:56:39   [SKIP doublon cc_id] XMAS RACE
+02:56:39   [SKIP doublon cc_id] XMAS BATTLE V
+02:56:39   [SKIP doublon cc_id] Tribok Hybrid Xperience
+02:56:39   [SKIP doublon cc_id] CFL Solstices d'Hiver 2026
+02:56:39   [SKIP doublon titre] Unity Hyrox Race 6
+02:56:39   [SKIP doublon cc_id] CHOP OR BE CHOPPED BATTLE V2 2027
+02:56:39   [SKIP doublon cc_id] UBK Night Contest #5
+02:56:39   [NEW] Yggdra Winter 2027  (cc_id=22866, FR)
+02:56:40     prix=None/100.0 EUR  desc=oui
+02:56:40   [SKIP interne] Yggdra Winter 2027
+02:56:40   [SKIP doublon cc_id] MULHOUSE WINTER BATTLE 2027
+02:56:40   [SKIP doublon cc_id] Cannes Showdown - Qualifications Indiv
+02:56:40   [SKIP doublon titre] BLUE MONKEY HYROX RACE
+02:56:40   [SKIP doublon cc_id] Girls Challenge 9
+02:56:40   [SKIP doublon cc_id] Rocket Challenge 3.0 - Indiv Qualifiers
+02:56:40   [SKIP doublon cc_id] Sharkids Trowdown
+02:56:40   [SKIP doublon cc_id] Hyrocket RACE 2.0
+02:56:40   [SKIP doublon titre] Cannes Showdown
+02:56:40   [SKIP doublon cc_id] Rocket Challenge 3.0
+02:56:40 
 ============================================================
-00:00:13 ✅ Terminé en 86s
-00:00:13    créés   : 1
-00:00:13    ignorés : 59
-00:00:13    erreurs : 0
-00:00:13    log     : /home/runner/work/wod-open-import/wod-open-import/logs/cc_2026-12-02.log
-00:00:15 📧 Email envoyé → typgraf@gmail.com
+02:56:40 ✅ Terminé en 74s
+02:56:40    créés   : 1
+02:56:40    ignorés : 60
+02:56:40    erreurs : 0
+02:56:40    log     : /home/runner/work/wod-open-import/wod-open-import/logs/cc_2026-12-04.log
+02:56:41 📧 Email envoyé → typgraf@gmail.com
