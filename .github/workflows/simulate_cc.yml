@@ -1,0 +1,43 @@
+name: Simulation import CompetitionCorner
+
+# cc_import.py --dry-run : aucune écriture WordPress, aucun email, historique intact.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/**']
+    paths: ['cc_import.py', 'dedup.py', '.github/workflows/simulate_cc.yml']
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install requests Pillow curl_cffi   # mêmes dépendances que l'import quotidien
+
+      - name: Simulation CompetitionCorner
+        env:
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        shell: bash
+        run: |
+          mkdir -p ci_last_run
+          python -u cc_import.py --dry-run 2>&1 | tee ci_last_run/cc_sim.txt
+
+      - name: Enregistrer la sortie
+        if: always()
+        run: |
+          git config user.email "github-actions@github.com"
+          git config user.name "GitHub Actions"
+          git add ci_last_run/cc_sim.txt
+          git diff --staged --quiet || git commit -m "Simulation CC [skip ci]"
+          git push

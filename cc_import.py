@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+import dedup
 try:
     from curl_cffi import requests as curl_requests
     _cc_session = curl_requests.Session(impersonate="chrome124")
@@ -44,7 +45,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # ═══════════════════════════════════════════════════════════
 # ▌ Configuration
 # ═══════════════════════════════════════════════════════════
-DRY_RUN     = False          # True = simulation sans écriture WP
+DRY_RUN     = "--dry-run" in sys.argv   # simulation : aucune écriture WP/fichier, aucun email
 POST_STATUS = "draft"        # "draft" ou "publish"
 MAX_NEW     = 0              # Limite de nouveaux events créés (0 = illimité)
 
@@ -63,7 +64,7 @@ CC_EVENT_URL  = f"{CC_BASE_URL}/events/{{id}}"
 COUNTRIES_FILTER = {"FR", "BE", "CH"}   # codes ISO
 
 # ── Notifications email ────────────────────────────────────
-EMAIL_ENABLED  = True
+EMAIL_ENABLED  = not DRY_RUN
 SMTP_HOST      = "smtp.gmail.com"
 SMTP_PORT      = 587
 SMTP_USER      = "typgraf@gmail.com"
@@ -397,6 +398,18 @@ CC_HEADERS = {
 
 
 FETCH_ERRORS: list[str] = []   # erreurs de fetch du run courant (alerte si 0 résultat)
+BLOCKED:      list[str] = []   # réponses 401/403 de CC : on s'arrête, on ne contourne pas
+
+def note_blocked(r, what: str) -> None:
+    if r.status_code in (401, 403):
+        BLOCKED.append(f"{what} : HTTP {r.status_code}")
+
+def report_blocked() -> None:
+    """Alerte email + annotation GitHub Actions, puis sortie en échec."""
+    print(f"::error title=CompetitionCorner refuse l'import::{BLOCKED[0]}", flush=True)
+    log.error("  🚨 CompetitionCorner refuse l'accès (401/403) — arrêt, aucun contournement")
+    send_source_down_alert("CompetitionCorner (accès refusé)", BLOCKED)
+    sys.exit(3)
 
 def fetch_cc_events() -> list[dict]:
     """Récupère les events actifs et upcoming depuis l'API CC publique (toutes les pages)."""
@@ -406,10 +419,11 @@ def fetch_cc_events() -> list[dict]:
     for timing in ("active", "upcoming"):
         page = 1
         timing_total = 0
-        while True:
+        while not BLOCKED:
             try:
                 r = _cc_session.get(CC_API_URL, params={"timing": timing, "page": page},
                                     headers=CC_HEADERS, timeout=15)
+                note_blocked(r, f"liste timing={timing} page={page}")
                 r.raise_for_status()
                 events = r.json()
                 if not isinstance(events, list):
@@ -445,6 +459,7 @@ def fetch_cc_event_detail(ev_id: int) -> dict:
     try:
         time.sleep(0.5)   # politesse API
         r = _cc_session.get(CC_DETAIL_URL.format(id=ev_id), headers=CC_HEADERS, timeout=15)
+        note_blocked(r, f"détail event {ev_id}")
         r.raise_for_status()
         return r.json()
     except Exception as e:
@@ -603,6 +618,7 @@ def upload_image(thumbnail: str, slug: str, title: str) -> int | None:
     img_url = CC_IMG_URL.format(path=thumbnail)
     try:
         r = _cc_session.get(img_url, headers=CC_HEADERS, timeout=30)
+        note_blocked(r, f"image {thumbnail}")
         r.raise_for_status()
         raw = r.content
     except Exception as e:
@@ -817,8 +833,8 @@ def send_source_down_alert(source: str, errors: list[str]) -> None:
         <h2 style='color:#c0392b;border-bottom:2px solid #c0392b;padding-bottom:8px'>
             🚨 SOURCE INACCESSIBLE : {source}
         </h2>
-        <p>L'import n'a rien récupéré et n'a donc rien créé. Ce n'est <b>pas</b> un
-        jour sans nouveauté : le fetch a échoué.</p>
+        <p>L'import s'est arrêté sur un échec d'accès. Ce n'est <b>pas</b> un jour
+        sans nouveauté (des événements ont pu être créés avant l'arrêt, voir le log).</p>
         <ul style='font-size:13px;color:#555'>{items}</ul>
         <p style='font-size:12px;color:#999'>{datetime.now():%d/%m/%Y %H:%M} — wod-open-import</p>
         </body></html>"""
@@ -921,10 +937,12 @@ def main():
     all_events = fetch_cc_events()
     log.info(f"    {len(all_events)} events récupérés au total")
 
+    if BLOCKED:
+        report_blocked()
     if not all_events and FETCH_ERRORS:
         log.error("  🚨 Source inaccessible — arrêt")
         send_source_down_alert("CompetitionCorner", FETCH_ERRORS)
-        return
+        sys.exit(2)
 
     # Filtrer par pays
     filtered = [
@@ -946,9 +964,7 @@ def main():
         existing_results = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
     existing_slugs  = {r["slug"] for r in existing_results
                        if r["action"] in ("created", "existing")}
-    existing_titles = {normalize_title(r["title"])
-                       for r in existing_results
-                       if r["action"] in ("created", "existing")}
+    history = list(existing_results)
     existing_cc_ids = {r.get("cc_id") for r in existing_results
                        if r.get("cc_id") and r.get("action") in ("created", "existing")}
 
@@ -958,11 +974,9 @@ def main():
     sf_results_file = Path("import_results.json")
     if sf_results_file.exists():
         sf_results = json.loads(sf_results_file.read_text(encoding="utf-8"))
-        sf_titles = {normalize_title(r["title"])
-                     for r in sf_results
-                     if r.get("action") in ("created", "existing") and r.get("title")}
-        existing_titles |= sf_titles
-        log.info(f"    + {len(sf_titles)} titres depuis import_results.json (scoring.fit)")
+        history += sf_results
+        log.info(f"    + {len(sf_results)} entrées depuis import_results.json (scoring.fit)")
+    title_index = dedup.index_by_title(history, normalize_title)
 
     log.info("  Scan des slugs WP existants (filet de sécurité anti-doublon)...")
     wp_slugs = fetch_wp_slugs()
@@ -992,7 +1006,9 @@ def main():
             log.info(f"  [SKIP doublon slug] {title[:50]}")
             stats["skipped"] += 1
             continue
-        if norm in existing_titles:
+        date_debut = (ev.get("startDateTime") or "")[:10]
+        ville      = (loc.get("city") or "").strip()
+        if dedup.find_duplicate(title_index, norm, date_debut, ville):
             log.info(f"  [SKIP doublon titre] {title[:50]}")
             stats["skipped"] += 1
             continue
@@ -1001,6 +1017,8 @@ def main():
 
         # Détail : description + prix
         detail = fetch_cc_event_detail(cc_id)
+        if BLOCKED:
+            break   # pas de fiche créée sans son détail
         price     = detail.get("registrationPrice")
         price_team = detail.get("registrationPriceTeam")
         currency  = (detail.get("currency") or "eur").upper()
@@ -1018,10 +1036,11 @@ def main():
 
         if DRY_RUN:
             start_dt = ev.get("startDateTime", "")[:10]
-            log.info(f"    [DRY] newPost → {title}  ({start_dt})")
+            log.info(f"    [DRY] newPost → {title}  ({start_dt}, {ville or '[ville absente]'})")
             new_results.append({
                 "wp_id": 0, "slug": slug, "title": title,
                 "action": "dry_run", "cc_id": cc_id,
+                "date_debut": date_debut, "ville": ville,
             })
             stats["created"] += 1
             continue
@@ -1034,6 +1053,7 @@ def main():
             new_results.append({
                 "wp_id": wp_id, "slug": slug, "title": title,
                 "action": "created", "cc_id": cc_id,
+                "date_debut": date_debut, "ville": ville,
             })
             stats["created"] += 1
         except Exception as e:
@@ -1045,6 +1065,8 @@ def main():
         # Enrichissement
         log.info(f"    → enrichissement (région + image)...")
         enrich_post(wp_id, ev, slug, title)
+        if BLOCKED:
+            break
 
         if MAX_NEW and stats["created"] >= MAX_NEW:
             log.info(f"  [STOP] MAX_NEW={MAX_NEW} atteint.")
@@ -1052,10 +1074,13 @@ def main():
 
     # ── 4. Sauvegarder résultats ───────────────────────────
     all_results = existing_results + new_results
-    RESULTS_FILE.write_text(
-        json.dumps(all_results, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    if not DRY_RUN:
+        RESULTS_FILE.write_text(
+            json.dumps(all_results, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    if BLOCKED:
+        report_blocked()
 
     elapsed = time.time() - run_start
     log.info(f"\n{'='*60}")
