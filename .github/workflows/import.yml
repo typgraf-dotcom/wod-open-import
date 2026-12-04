@@ -23,7 +23,11 @@ jobs:
       - name: Install dependencies
         run: pip install requests Pillow curl_cffi   # curl_cffi : empreinte TLS Chrome, CompetitionCorner renvoie 403 aux IP GitHub sinon
 
+      # DÉSACTIVÉ : l'API scoring.fit répond 403 Forbidden depuis le 31/10/2026.
+      # Ne pas contourner. Réactiver (supprimer "if: false") uniquement si
+      # Scoring Fit nous donne un accès. En attendant : sf_manual_import.py.
       - name: Run scoring.fit import
+        if: false
         continue-on-error: true          # save step runs even if this fails
         env:
           WP_APP_PASS:   ${{ secrets.WP_APP_PASS }}

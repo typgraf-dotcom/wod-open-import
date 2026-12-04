@@ -21,5 +21,13 @@ venv/
 # Fichiers images temporaires
 *.png.tmp
 
+# Pages JSON scoring.fit enregistrées à la main (import semi-manuel)
+sf_manual/
+
+# Secrets locaux
+.env
+.env.*
+*.env
+
 # Données brutes volumineuses (optionnel - décommenter pour exclure)
 # competitions_raw.json
