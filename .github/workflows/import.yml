@@ -35,6 +35,7 @@ jobs:
         run: python daily_import.py
 
       - name: Run CompetitionCorner import
+        id: cc
         continue-on-error: true          # save step runs even if this fails
         env:
           WP_APP_PASS:   ${{ secrets.WP_APP_PASS }}
@@ -61,3 +62,16 @@ jobs:
           name: logs-${{ github.run_id }}
           path: logs/
           retention-days: 30
+
+      # Après la sauvegarde : fait passer le run en rouge (notification GitHub)
+      # si CompetitionCorner a refusé l'accès (401/403) ou si le script a échoué.
+      # L'email d'alerte est envoyé par cc_import.py. Aucun contournement.
+      - name: Alerte CompetitionCorner
+        if: always() && steps.cc.outcome == 'failure'
+        run: |
+          if grep -qE "HTTP (Error )?40[13]|40[13] Client Error" ci_last_run/cc_stdout.txt; then
+            echo "::error title=CompetitionCorner refuse l'accès::401/403 reçu, voir ci_last_run/cc_stdout.txt. Ne rien contourner."
+          else
+            echo "::error title=Import CompetitionCorner en échec::voir ci_last_run/cc_stdout.txt"
+          fi
+          exit 1

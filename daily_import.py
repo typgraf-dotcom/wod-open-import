@@ -26,6 +26,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import requests
+import dedup
 try:
     from PIL import Image
     PIL_OK = True
@@ -962,9 +963,7 @@ def main():
         existing_results = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
     existing_slugs  = {r["slug"] for r in existing_results
                        if r["action"] in ("created", "existing")}
-    existing_titles = {normalize_title(r["title"])
-                       for r in existing_results
-                       if r["action"] in ("created", "existing")}
+    title_index = dedup.index_by_title(existing_results, normalize_title)
 
     # Récupérer aussi les slugs directement depuis WP (détecte les events
     # créés manuellement, mis à la corbeille, ou absents de import_results.json)
@@ -989,7 +988,10 @@ def main():
             log.info(f"  [SKIP doublon slug] {title[:50]}")
             stats["skipped"] += 1
             continue
-        if norm in existing_titles:
+        start_iso  = ((comp.get("date") or {}).get("start") or {}).get("iso") or ""
+        date_debut = start_iso[:10]
+        ville      = dedup.city_from_location((comp.get("_event") or {}).get("location"))
+        if dedup.find_duplicate(title_index, norm, date_debut, ville):
             log.info(f"  [SKIP doublon titre] {title[:50]}")
             stats["skipped"] += 1
             continue
@@ -1018,6 +1020,7 @@ def main():
             new_results.append({
                 "wp_id": 0, "slug": slug, "title": title,
                 "action": "dry_run", "event_number": event_number,
+                "date_debut": date_debut, "ville": ville,
             })
             stats["created"] += 1
             continue
@@ -1030,6 +1033,7 @@ def main():
             new_results.append({
                 "wp_id": wp_id, "slug": slug, "title": title,
                 "action": "created", "event_number": event_number,
+                "date_debut": date_debut, "ville": ville,
             })
             stats["created"] += 1
         except Exception as e:
