@@ -58,7 +58,7 @@ SF_DETAIL_URL = (
     "/api/event/public-presentation/{eventNumber}"
 )
 
-COUNTRIES_FILTER = {"France", "Belgique", "Belgium", "Suisse", "Switzerland"}
+from config import country_allowed  # source unique des pays acceptés (config.ALLOWED_COUNTRIES)
 
 # ── Notifications email ────────────────────────────────────
 EMAIL_ENABLED  = True
@@ -948,10 +948,9 @@ def main():
 
     filtered = [
         c for c in competitions
-        if get_country(c) in COUNTRIES_FILTER
-        or str(c.get("type") or "") == "online"
+        if country_allowed(get_country(c), str(c.get("type") or ""))
     ]
-    log.info(f"    → {len(filtered)} après filtre pays (FR/BE/CH + online)")
+    log.info(f"    → {len(filtered)} après filtre pays (config.ALLOWED_COUNTRIES + online sans pays)")
 
     # Sauvegarder
     RAW_FILE.write_text(json.dumps(competitions, ensure_ascii=False, indent=2),

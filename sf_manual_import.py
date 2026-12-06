@@ -11,7 +11,7 @@ Usage :
   python sf_manual_import.py page1.json --run    → fichiers précis
   --avec-logos : télécharge les logos (iconLink) comme image à la une
 
-Exclusions par _id : sf_exclusions.json.
+Exclusions par _id : sf_exclusions.json. Pays acceptés : config.py (un online sans pays passe).
 Les champs absents de la liste (description, prix, organisateur…) restent vides.
 Les heures absentes prennent 09:00 / 18:00, convention des imports du site.
 """
@@ -24,6 +24,7 @@ from urllib.parse import quote
 
 import daily_import as d
 import dedup
+from config import ALLOWED_COUNTRIES, country_allowed   # pays acceptés : voir config.py
 
 RUN        = "--run" in sys.argv
 WITH_LOGOS = "--avec-logos" in sys.argv
@@ -136,7 +137,7 @@ def main() -> None:
           if r.get("action") in ("created", "existing") and r.get("title")]
     cc_index = dedup.index_by_title(cc, d.normalize_title)
 
-    new, stats = [], {}
+    new, stats, skipped_country = [], {}, []
     def count(key):
         stats[key] = stats.get(key, 0) + 1
 
@@ -155,10 +156,13 @@ def main() -> None:
         date_debut = iso_day(start)
         ville      = dedup.city_from_location(pres["location"])
 
-        if pres["country"] not in d.COUNTRIES_FILTER and comp.get("type") != "online":
-            count("hors pays"); continue
         if date_debut and date.fromisoformat(date_debut) <= date.today() + timedelta(days=MIN_DAYS_AHEAD):
             count("passés ou sous 2 jours"); continue
+        if not country_allowed(pres["country"], comp.get("type")):
+            online = " | online" if comp.get("type") == "online" else ""
+            skipped_country.append(f"{title} — pays : {pres['country'].strip() or '[absent]'}{online} "
+                                   f"| début : {start or '[inconnu]'} | _id : {comp['_id']}")
+            count("écartés (pays)"); continue
         if slug in slugs or dedup.find_duplicate(sf_index, norm, date_debut, ville):
             count("déjà importés"); continue
         twin = dedup.find_duplicate(cc_index, norm, date_debut, ville)
@@ -176,6 +180,8 @@ def main() -> None:
                  "date_debut": date_debut, "ville": ville}
         sf_index.setdefault(norm, []).append(entry)
         place = ville or f"[ville non identifiée] {pres['location'] or '[lieu absent]'}"
+        if comp.get("type") == "online":
+            place += " | ONLINE" + ("" if pres["country"].strip() else " (sans pays)")
         d.log.info(f"  [NEW] {title}\n"
                    f"        dates : {start or '[inconnue]'} → {end or '[inconnue]'} | ville : {place}\n"
                    f"        Competition Corner : {describe_cc(title, date_debut, ville, cc)}\n"
@@ -203,6 +209,11 @@ def main() -> None:
             except Exception as e:
                 d.log.warning(f"    [coordonnées] {e}")
 
+    if skipped_country:
+        d.log.info(f"— écartés (pays) : {len(skipped_country)} (non créés ; pays acceptés : "
+                   f"{', '.join(sorted(ALLOWED_COUNTRIES))})")
+        for line in skipped_country:
+            d.log.info(f"  [écarté (pays)] {line}")
     d.log.info(f"✅ Terminé : {stats}")
     if new:
         d.log.info("Pensez à purger LiteSpeed Cache et à commiter import_results.json.")
